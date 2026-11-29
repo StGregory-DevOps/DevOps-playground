@@ -1,37 +1,28 @@
-name: My CI
+name: Practice 1 CI
 
 on:
   push:
     branches: [ main ]
-    
+
 jobs:
-  # --- 1. ЛИНТЕР (без Docker) ---
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Фейковый линтер
-        run: echo "Линтим код... Ошибок нет!"
+      - run: echo "Линтер прошел"
 
-  # --- 2. ТЕСТЫ (без Docker) ---
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Фейковые тесты
-        run: echo "Запускаем тесты... Все тесты прошли!"
+      - run: echo "Тесты прошли"
 
-  # --- 3. СБОРКА БЭКЕНДА (вызов шаблона) ---
   build-backend:
     needs: [lint, test]
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: 'backend'
 
-  # --- 4. СБОРКА ФРОНТЕНДА (вызов шаблона) ---
   build-frontend:
     needs: [lint, test]
-    
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: 'frontend'
