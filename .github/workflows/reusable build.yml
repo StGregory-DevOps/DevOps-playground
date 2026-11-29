@@ -11,5 +11,4 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Фейковая сборка
-        run: echo "Собираем образ для сервиса ${{ inputs.service_name }}... Успешно!"
+      - run: echo "Собираем ${{ inputs.service_name }}... Успешно!"
