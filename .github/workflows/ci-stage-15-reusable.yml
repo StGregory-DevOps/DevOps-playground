@@ -12,3 +12,8 @@ jobs:
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: api
+      
+  build-worker:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      service_name: worker   
