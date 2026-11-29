@@ -33,6 +33,7 @@ jobs:
   # --- 4. СБОРКА ФРОНТЕНДА (вызов шаблона) ---
   build-frontend:
     needs: [lint, test]
+    
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: 'frontend'
