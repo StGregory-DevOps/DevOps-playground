@@ -1,0 +1,14 @@
+name: ci-stage-15-reusable
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-api:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      service_name: api
