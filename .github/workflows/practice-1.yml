@@ -3,9 +3,7 @@ name: My CI
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'my-project/**'
-
+    
 jobs:
   # --- 1. ЛИНТЕР (без Docker) ---
   lint:
