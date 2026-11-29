@@ -1,3 +1,21 @@
+# ШПАРГАЛКА: caller-файл (вызывающий workflow)
+# Зачем нужен: сам ничего не собирает, а только ВЫЗЫВАЕТ шаблон
+#   reusable-build.yml через uses: и передаёт ему параметры через with:.
+# Что здесь живёт: триггеры (on), права (permissions), список вызовов (jobs).
+# Что здесь НЕ живёт: шаги сборки. Они в reusable-build.yml, и все правки
+#   (версии экшенов, шаги) делаются только там, один раз для api и worker.
+# Как добавить новый сервис: ещё один джоб с uses: и другим service_name.
+# Триггер сейчас workflow_dispatch (ручной запуск), чтобы не дублировать
+#   старый ci-stage-15.yml. Позже заменить на push/pull_request.
+# permissions: шаблон берёт права от caller, поэтому packages: write
+#   пишется здесь, а не в шаблоне.
+# Структура вызова:
+#   имя-джоба:
+#     uses: ./.github/workflows/reusable-build.yml   # путь к шаблону
+#     with:
+#       service_name: api                             # значение для inputs
+
+
 name: ci-stage-15-reusable
 
 on:
