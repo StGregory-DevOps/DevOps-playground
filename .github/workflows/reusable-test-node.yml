@@ -8,7 +8,7 @@ on:
         required: true
 
 jobs:
-  test-worker:
+  test:
     runs-on: ubuntu-latest
     defaults:
       run:
