@@ -45,5 +45,13 @@ jobs:
     uses: ./.github/workflows/reusable-lint.yml
     with:
       service_name: worker   
-
       
+  test-api:
+    uses: ./.github/workflows/reusable-test-python.yml
+    with:
+      service_name: api
+
+  test-worker:
+    uses: ./.github/workflows/reusable-test-node.yml
+    with:
+      service_name: worker    
