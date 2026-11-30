@@ -19,7 +19,7 @@
 name: ci-stage-15-reusable
 
 on:
-  workflow_dispatch:
+  pull_request: 
 
 permissions:
   contents: read
@@ -27,11 +27,15 @@ permissions:
 
 jobs:
   build-api:
+    needs: [lint-api, test-api]
+    if: github.event_name == 'push'
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: api
       
   build-worker:
+    needs: [lint-api, test-api]
+    if: github.event_name == 'push'
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: worker  
