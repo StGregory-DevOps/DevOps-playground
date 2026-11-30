@@ -34,7 +34,7 @@ jobs:
       service_name: api
       
   build-worker:
-    needs: [lint-api, test-api]
+    needs: [lint-worker, test-worker]
     if: github.event_name == 'push'
     uses: ./.github/workflows/reusable-build.yml
     with:
