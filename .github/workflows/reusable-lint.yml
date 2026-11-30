@@ -1,0 +1,21 @@
+name: reusable-lint
+
+on:
+  workflow_call: 
+    inputs:
+      service_name:
+        type: string
+        required: true 
+        
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код репозитория
+        uses: actions/checkout@v6
+
+      - name: Проверка Dockerfile (Hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: my_test_multi-stage-15/${{ inputs.service_name }}/Dockerfile
+          ignore: DL3008       
