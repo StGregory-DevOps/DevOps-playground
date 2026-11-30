@@ -34,4 +34,16 @@ jobs:
   build-worker:
     uses: ./.github/workflows/reusable-build.yml
     with:
+      service_name: worker  
+
+  lint-api:
+    uses: ./.github/workflows/reusable-lint.yml
+    with:
+      service_name: api
+      
+  lint-worker:
+    uses: ./.github/workflows/reusable-lint.yml
+    with:
       service_name: worker   
+
+      
