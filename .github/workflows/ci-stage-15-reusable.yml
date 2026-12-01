@@ -18,8 +18,27 @@
 
 name: ci-stage-15-reusable
 
+# Триггеры (on):
+# push / pull_request  - пайплайн стартует сам при пуше или pull request
+# branches             - только для веток main и dev
+# paths                - только если изменились эти файлы:
+#   my_test_multi-stage-15/**           - любые файлы в папке проекта
+#   ci-stage-15-reusable.yml            - сам этот файл
+#   reusable-*.yml                      - все шаблоны (* = любое имя)
+# push: lint + test + build | pull_request: lint + test (без build)
 on:
-  pull_request: 
+  push:
+    branches: [ main, dev ]
+    paths:
+      - 'my_test_multi-stage-15/**'
+      - '.github/workflows/ci-stage-15-reusable.yml'
+      - '.github/workflows/reusable-*.yml'
+  pull_request:
+    branches: [ main, dev ]
+    paths:
+      - 'my_test_multi-stage-15/**'
+      - '.github/workflows/ci-stage-15-reusable.yml'
+      - '.github/workflows/reusable-*.yml' 
 
 permissions:
   contents: read
