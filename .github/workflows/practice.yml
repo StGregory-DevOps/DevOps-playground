@@ -1,6 +1,12 @@
 name: Practice
 
-on: [push, pull_request]
+on:
+  push:
+    paths: 
+      - 'github/workflows/practice.yml'
+  pull_request:
+    paths: 
+      - 'github/workflows/practice.yml'
 
 # Уровень Workflow (видно всем джобам)
 env:
