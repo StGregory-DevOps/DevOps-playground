@@ -51,6 +51,9 @@ jobs:
     strategy:
       matrix:
         service: [api,worker]
+    concurrency:
+      group: build-${{ matrix.service }}-${{ github.ref }}
+      cancel-in-progress: false 
     uses: ./.github/workflows/reusable-build.yml
     with:
       service_name: ${{ matrix.service }}
