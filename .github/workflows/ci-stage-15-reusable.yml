@@ -45,29 +45,23 @@ permissions:
   packages: write
 
 jobs:
-  build-api:
-    needs: [lint-api, test-api]
+  build:
+    needs: [lint, test-api,test-worker]
     if: github.event_name == 'push'
+    strategy:
+      matrix:
+        service: [api,worker]
     uses: ./.github/workflows/reusable-build.yml
     with:
-      service_name: api
-      
-  build-worker:
-    needs: [lint-worker, test-worker]
-    if: github.event_name == 'push'
-    uses: ./.github/workflows/reusable-build.yml
-    with:
-      service_name: worker  
+      service_name: ${{ matrix.service }}
 
-  lint-api:
+  lint:
+    strategy:
+      matrix:
+        service: [api,worker] 
     uses: ./.github/workflows/reusable-lint.yml
     with:
-      service_name: api
-      
-  lint-worker:
-    uses: ./.github/workflows/reusable-lint.yml
-    with:
-      service_name: worker   
+      service_name: ${{ matrix.service }} 
       
   test-api:
     uses: ./.github/workflows/reusable-test-python.yml
