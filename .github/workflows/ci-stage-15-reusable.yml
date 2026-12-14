@@ -74,4 +74,10 @@ jobs:
   test-worker:
     uses: ./.github/workflows/reusable-test-node.yml
     with:
-      service_name: worker    
+      service_name: worker 
+
+  deploy:
+    needs: build
+    uses: ./.github/workflows/reusable-deploy.yml
+    with:
+      service_name: my_test_multi-stage-15  

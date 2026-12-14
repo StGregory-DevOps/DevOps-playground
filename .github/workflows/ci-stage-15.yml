@@ -140,5 +140,5 @@ jobs:
           push: true
           tags: ghcr.io/stgregory-devops/devops-playground/my_test_multi-stage-15/linkwatch-worker:${{ github.sha }}
           cache-from: type=gha,scope=worker
-          cache-to: type=gha,mode=max,scope=worker
+          cache-to: type=gha,mode=max,scope=worker        
 
