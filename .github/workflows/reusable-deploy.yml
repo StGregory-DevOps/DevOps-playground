@@ -17,14 +17,14 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     #runs-on: ubuntu-latest Не нужен для деплоя с виртуальной машины
     runs-on: [self-hosted, deploy]
-    timeout-minutes: 10
+    timeout-minutes: 30
     #environment: production 
     concurrency:
       group: deploy-production 
       cancel-in-progress: false
     steps:
       - name: Checkout кода
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Деплой на сервер
         run: |
