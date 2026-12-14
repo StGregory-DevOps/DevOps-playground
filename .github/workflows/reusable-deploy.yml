@@ -28,7 +28,7 @@ jobs:
 
       - name: Деплой на сервер
         run: |
-          cd "${{ inputs.service_name}}" && docker compose up -d --build
+          cd "${{ inputs.service_name}}" && cp .env.example .env && docker compose up -d --build
 
 
         
