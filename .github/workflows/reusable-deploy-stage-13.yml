@@ -17,7 +17,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     # runs-on: ubuntu-latest Не нужен для деплоя с виртуальной машины
     runs-on: [self-hosted, deploy]
-    timeout-minutes: 20
+    timeout-minutes: 35
     # environment: production 
     concurrency:
       group: deploy-production 
