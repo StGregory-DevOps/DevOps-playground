@@ -11,7 +11,7 @@ fs.mkdirSync(PROCESSED_DIR, { recursive: true });
 // Забирает одну pending-задачу и сразу помечает её processing,
 // чтобы при нескольких воркерах никто не схватил ту же запись —
 // SELECT ... FOR UPDATE SKIP LOCKED делает это атомарно
-async function claimNextJob(client) {
+export async function claimNextJob(client) {
   const result = await client.query(
     `SELECT id, stored_filename
      FROM images

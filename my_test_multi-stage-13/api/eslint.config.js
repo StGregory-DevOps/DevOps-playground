@@ -8,4 +8,9 @@ export default [
       globals: { ...globals.node, ...globals.jest },
     },
   },
+  {
+    rules: {
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
 ];
