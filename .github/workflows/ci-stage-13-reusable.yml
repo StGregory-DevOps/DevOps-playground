@@ -1,0 +1,86 @@
+name: ci-stage-13-reusable
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'my_test_multi-stage-13/**'
+      - '.github/workflows/ci-stage-13-reusable.yml'
+      - '.github/workflows/reusable-*.yml'
+  pull_request:
+    branches: [main, dev]
+    paths:
+      - 'my_test_multi-stage-13/**'
+      - '.github/workflows/ci-stage-13-reusable.yml'
+      - '.github/workflows/reusable-*.yml' 
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    needs: [lint, lint-nginx, test-api-worker]
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [api, worker]
+    concurrency:
+      group: build-${{ matrix.service }}-${{ github.ref }}
+      cancel-in-progress: false 
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      service_name: ${{ matrix.service }}
+
+  lint:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [api, worker] 
+    uses: ./.github/workflows/reusable-lint-stage-13.yml
+    with:
+      service_name: ${{ matrix.service }} 
+      
+  test-api-worker:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [api, worker]
+    uses: ./.github/workflows/reusable-test-stage-13.yml
+    with:
+      service_name: ${{ matrix.service }}
+
+  lint-nginx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Скачать код репозитория
+        uses: actions/checkout@v6
+
+#Проверка синтаксиса Nginx (nginx -t) до деплоя, чтобы опечатка в конфиге
+      # не уронила контейнер уже на сервере.
+      #
+      # --rm              удалить временный контейнер после проверки.
+      # --add-host        в CI нет сервиса "api" из docker-compose, и nginx -t падает
+      #                   с "host not found in upstream". Подсовываем фиктивный адрес.
+      #                   Имя берём из "server api:3000;" в upstream, а не из имени
+      #                   блока (api_upstream). Другие хосты в конфиге - свой
+      #                   --add-host на каждый.
+      # -v ...:ro         подключаем наш конфиг в контейнер только для чтения.
+      #                   Путь внутри контейнера зависит от содержимого файла:
+      #                   - полный конфиг (есть events { } и http { }) ->
+      #                     /etc/nginx/nginx.conf (наш случай);
+      #                   - только блок server { } ->
+      #                     /etc/nginx        
+      - name: Проверка конфига Nginx
+        run: |
+          docker run --rm \
+            --add-host api:127.0.0.1 \
+            -v "$PWD/my_test_multi-stage-13/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            nginx:alpine nginx -t    
+
+  deploy:
+    needs: build
+    uses: ./.github/workflows/reusable-deploy-stage-13.yml
+    with:
+      service_name: my_test_multi-stage-13  

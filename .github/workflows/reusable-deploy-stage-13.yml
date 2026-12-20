@@ -1,0 +1,35 @@
+name: reusable-deploy
+
+on: 
+  workflow_call:
+    inputs:
+      service_name:
+        type: string
+        required: true
+    # secrets: secrets не нужен если деплой идет локально на Виртуальную Машину
+     # SERVER_HOST:
+      #  required: true
+      #SSH_PRIVATE_KEY:
+       # required: true      
+
+jobs:
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # runs-on: ubuntu-latest Не нужен для деплоя с виртуальной машины
+    runs-on: [self-hosted, deploy]
+    timeout-minutes: 20
+    # environment: production 
+    concurrency:
+      group: deploy-production 
+      cancel-in-progress: false
+    steps:
+      - name: Checkout кода
+        uses: actions/checkout@v6
+
+      - name: Деплой на сервер
+        run: |
+          cd "${{ inputs.service_name}}" && cp .env.example .env && docker compose up -d --build
+# Чистка "висячих" образов (старые слои без тега после повторных --build).
+            # Включать, когда на виртуалке начнёт не хватать места.
+            # - name: Чистка старых образов
+            #   run: docker image prune -f
